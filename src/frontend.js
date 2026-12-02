@@ -46,7 +46,7 @@ window.addEventListener( 'load', () => {
 	// Add the custom skin if it was set
 	if ( skin ) {
 		const match = skin.match(
-			/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/
+			/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/,
 		);
 		if ( match && match.length === 2 ) {
 			options.initialSkin = {

@@ -63,3 +63,6 @@ Desktop.ini
 *.p8
 .env
 .wp-env.override.json
+.wp-env.test.override.json
+/artifacts
+tests/.phpunit.result.cache
