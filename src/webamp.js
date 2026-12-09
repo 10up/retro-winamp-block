@@ -73,13 +73,13 @@ export const WebAmp = ( props ) => {
 		};
 
 		audio.forEach( ( audioTrack ) =>
-			options.initialTracks.push( { url: audioTrack.url } )
+			options.initialTracks.push( { url: audioTrack.url } ),
 		);
 
 		// Add the custom skin if it was set
 		if ( currentSkin ) {
 			const match = currentSkin.match(
-				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/
+				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/,
 			);
 			if ( match && match.length === 2 ) {
 				options.initialSkin = {
@@ -136,16 +136,16 @@ export const WebAmp = ( props ) => {
 
 		if ( currentSkin ) {
 			const match = currentSkin.match(
-				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/
+				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/,
 			);
 			if ( match && match.length === 2 ) {
 				webamp.setSkinFromUrl(
-					`https://cdn.webampskins.org/skins/${ match[ 1 ] }.wsz`
+					`https://cdn.webampskins.org/skins/${ match[ 1 ] }.wsz`,
 				);
 			}
 		} else {
 			webamp.setSkinFromUrl(
-				'https://cdn.webampskins.org/skins/5e4f10275dcb1fb211d4a8b4f1bda236.wsz'
+				'https://cdn.webampskins.org/skins/5e4f10275dcb1fb211d4a8b4f1bda236.wsz',
 			);
 		}
 	}, [ currentSkin, webamp ] );
