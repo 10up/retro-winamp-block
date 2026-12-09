@@ -18,7 +18,7 @@ Do you miss the days of filling up your computer's harddrive with MP3 files, bur
 
 ## Requirements
 
-* PHP >=7.4
+* PHP >=8.2
 * [WordPress](http://wordpress.org/) >=6.9
 
 ## Installation
