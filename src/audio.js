@@ -36,7 +36,7 @@ export const Audio = ( props ) => {
 			{ ...innerBlocksProps }
 			className={ classnames(
 				blockProps.className,
-				'blocks-audio-list'
+				'blocks-audio-list',
 			) }
 
 		>
