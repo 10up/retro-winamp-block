@@ -36,7 +36,7 @@ const PLACEHOLDER_TEXT = Platform.isNative
 	? __( 'ADD MEDIA', 'winamp-block' )
 	: __(
 		'To view the Winamp player, drag audio files, upload new ones, or select files from your library.',
-		'winamp-block'
+		'winamp-block',
 	);
 
 /**
@@ -46,7 +46,7 @@ const PLACEHOLDER_TEXT = Platform.isNative
  * @param {Object} props Block edit props.
  * @see https://developer.wordpress.org/block-editor/developers/block-api/block-edit-save/#edit
  *
- * @return {JSX.Element} Element to render.
+ * @return {Element} Element to render.
  */
 function Edit( props ) {
 	const {
@@ -60,15 +60,14 @@ function Edit( props ) {
 	const { currentSkin, preview } = attributes;
 	const [ useCustomUrl, setUseCustomUrl ] = useState( false );
 
-	const blockProps = useBlockProps(); // eslint-disable-line react-hooks/rules-of-hooks
-	const { replaceInnerBlocks } = useDispatch( blockEditorStore ); // eslint-disable-line react-hooks/rules-of-hooks
+	const blockProps = useBlockProps();
+	const { replaceInnerBlocks } = useDispatch( blockEditorStore );
 
-	// eslint-disable-next-line react-hooks/rules-of-hooks
 	const innerBlockAudio = useSelect(
 		( select ) => {
 			return select( blockEditorStore ).getBlock( clientId )?.innerBlocks;
 		},
-		[ clientId ]
+		[ clientId ],
 	);
 
 	const defaultSkins = [
@@ -78,7 +77,6 @@ function Edit( props ) {
 		'https://skins.webamp.org/skin/a5b4d732f406dd30164ef88358044f03/Samsara-amp.wsz/',
 	];
 
-	// eslint-disable-next-line react-hooks/rules-of-hooks
 	const audio = useMemo(
 		() =>
 			innerBlockAudio?.map( ( block ) => ( {
@@ -88,7 +86,7 @@ function Edit( props ) {
 				attributes: block.attributes,
 				fromSavedContent: Boolean( block.originalContent ),
 			} ) ),
-		[ innerBlockAudio ]
+		[ innerBlockAudio ],
 	);
 
 	const hasAudio = !! audio.length;
@@ -96,7 +94,7 @@ function Edit( props ) {
 		hasAudio && audio.some( ( audioItem ) => !! audioItem.id );
 	const audioUploading = audio.some(
 		( audioItem ) =>
-			! audioItem.id && audioItem.url?.indexOf( 'blob:' ) === 0
+			! audioItem.id && audioItem.url?.indexOf( 'blob:' ) === 0,
 	);
 
 	function onSelectAudio( selectedAudio ) {
@@ -135,14 +133,14 @@ function Edit( props ) {
 			( result, media, index ) => (
 				( result[ media.id ] = index ), result
 			),
-			{}
+			{},
 		);
 
 		const existingAudioBlocks = ! newFileUploads
 			? innerBlockAudio.filter( ( block ) =>
 				processedAudio.find(
-					( img ) => img.id === block.attributes.id
-				)
+					( img ) => img.id === block.attributes.id,
+				),
 			)
 			: innerBlockAudio;
 
@@ -150,8 +148,8 @@ function Edit( props ) {
 			( media ) =>
 				! existingAudioBlocks.find(
 					( existingAudio ) =>
-						media.id === existingAudio.attributes.id
-				)
+						media.id === existingAudio.attributes.id,
+				),
 		);
 
 		const newBlocks = newAudioList.map( ( audioTrack ) => {
@@ -166,8 +164,8 @@ function Edit( props ) {
 			concat( existingAudioBlocks, newBlocks ).sort(
 				( a, b ) =>
 					newOrderMap[ a.attributes.id ] -
-					newOrderMap[ b.attributes.id ]
-			)
+					newOrderMap[ b.attributes.id ],
+			),
 		);
 	}
 
@@ -205,7 +203,7 @@ function Edit( props ) {
 	const skinPreviewUrl = ( skin ) => {
 		if ( skin ) {
 			const match = skin.match(
-				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/
+				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/,
 			);
 
 			if ( match && match.length === 2 ) {
@@ -223,7 +221,7 @@ function Edit( props ) {
 							label={ __( 'Skin URL', 'winamp-block' ) }
 							help={ __(
 								'The URL of the player skin to use. Find skins at https://skins.webamp.org/.',
-								'winamp-block'
+								'winamp-block',
 							) }
 							value={ currentSkin }
 							onChange={ ( skin ) =>
