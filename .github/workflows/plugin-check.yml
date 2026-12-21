@@ -47,3 +47,6 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: retro-winamp-block
+          # inlined_react_dom: Webamp ships prebuilt with its own copy of React 19, which only renders inside the player.
+          ignore-codes: |
+            inlined_react_dom
