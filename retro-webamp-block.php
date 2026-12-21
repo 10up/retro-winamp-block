@@ -43,7 +43,7 @@ function site_meets_php_requirements() {
 if ( ! site_meets_php_requirements() ) {
 	add_action(
 		'admin_notices',
-		function() {
+		function () {
 			?>
 			<div class="notice notice-error">
 				<p>
@@ -77,7 +77,7 @@ add_action(
 		register_block_type(
 			__DIR__,
 			array(
-				'render_callback' => function( $attributes = array(), $content = '' ) {
+				'render_callback' => function ( $attributes = array(), $content = '' ) {
 					// Replace src with data-src to avoid loading the file.
 					return str_replace( 'src="', 'data-src="', $content );
 				},

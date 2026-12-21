@@ -24,7 +24,14 @@ import WebAmp from './webamp';
 const allowedBlocks = [ 'core/audio' ];
 
 export const Audio = ( props ) => {
-	const { audio, currentSkin, mediaPlaceholder, blockProps, preview: isPreview, setAttributes } = props;
+	const {
+		audio,
+		currentSkin,
+		mediaPlaceholder,
+		blockProps,
+		preview: isPreview,
+		setAttributes,
+	} = props;
 
 	const { children, ...innerBlocksProps } = useInnerBlocksProps( blockProps, {
 		allowedBlocks,
@@ -36,9 +43,8 @@ export const Audio = ( props ) => {
 			{ ...innerBlocksProps }
 			className={ classnames(
 				blockProps.className,
-				'blocks-audio-list',
+				'blocks-audio-list'
 			) }
-
 		>
 			<BlockControls>
 				<ToolbarGroup>
@@ -49,7 +55,9 @@ export const Audio = ( props ) => {
 								setAttributes( { preview: ! isPreview } );
 							} }
 						>
-							<span>{ __( 'Manage Media', 'winamp-block' ) }</span>
+							<span>
+								{ __( 'Manage Media', 'winamp-block' ) }
+							</span>
 						</ToolbarButton>
 					) : (
 						<ToolbarButton
@@ -58,14 +66,20 @@ export const Audio = ( props ) => {
 								setAttributes( { preview: ! isPreview } );
 							} }
 						>
-							<span>{ __( 'Show Preview', 'winamp-block' ) }</span>
+							<span>
+								{ __( 'Show Preview', 'winamp-block' ) }
+							</span>
 						</ToolbarButton>
 					) }
 				</ToolbarGroup>
 			</BlockControls>
 			{ isPreview ? (
 				<div id="webamp-container">
-					<WebAmp audio={ audio } currentSkin={ currentSkin } preview={ isPreview } />
+					<WebAmp
+						audio={ audio }
+						currentSkin={ currentSkin }
+						preview={ isPreview }
+					/>
 				</div>
 			) : (
 				<>
