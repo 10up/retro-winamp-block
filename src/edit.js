@@ -33,10 +33,10 @@ import Audio from './audio';
 
 const ALLOWED_MEDIA_TYPES = [ 'audio' ];
 const PLACEHOLDER_TEXT = Platform.isNative
-	? __( 'ADD MEDIA', 'winamp-block' )
+	? __( 'ADD MEDIA', 'retro-winamp-block' )
 	: __(
 			'To view the Winamp player, drag audio files, upload new ones, or select files from your library.',
-			'winamp-block'
+			'retro-winamp-block'
 		);
 
 /**
@@ -185,7 +185,7 @@ function Edit( props ) {
 				( hasAudio && ! isSelected ) || audioUploading
 			}
 			labels={ {
-				title: ! hasAudio && __( 'Add Audio', 'winamp-block' ),
+				title: ! hasAudio && __( 'Add Audio', 'retro-winamp-block' ),
 				instructions: ! hasAudio && PLACEHOLDER_TEXT,
 			} }
 			accept="audio/*"
@@ -216,13 +216,15 @@ function Edit( props ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Winamp Player Skin', 'winamp-block' ) }>
+				<PanelBody
+					title={ __( 'Winamp Player Skin', 'retro-winamp-block' ) }
+				>
 					{ useCustomUrl ? (
 						<TextControl
-							label={ __( 'Skin URL', 'winamp-block' ) }
+							label={ __( 'Skin URL', 'retro-winamp-block' ) }
 							help={ __(
 								'The URL of the player skin to use. Find skins at https://skins.webamp.org/.',
-								'winamp-block'
+								'retro-winamp-block'
 							) }
 							value={ currentSkin }
 							onChange={ ( skin ) =>
@@ -263,12 +265,12 @@ function Edit( props ) {
 						</div>
 					) }
 					<ToggleControl
-						label={ __( 'Use Custom Skin?', 'winamp-block' ) }
+						label={ __( 'Use Custom Skin?', 'retro-winamp-block' ) }
 						checked={ useCustomUrl }
 						onChange={ () => setUseCustomUrl( ! useCustomUrl ) }
 					/>
 					<ToggleControl
-						label={ __( 'Show Preview?', 'winamp-block' ) }
+						label={ __( 'Show Preview?', 'retro-winamp-block' ) }
 						checked={ preview }
 						onChange={ () =>
 							setAttributes( { preview: ! preview } )

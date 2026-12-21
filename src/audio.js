@@ -56,7 +56,7 @@ export const Audio = ( props ) => {
 							} }
 						>
 							<span>
-								{ __( 'Manage Media', 'winamp-block' ) }
+								{ __( 'Manage Media', 'retro-winamp-block' ) }
 							</span>
 						</ToolbarButton>
 					) : (
@@ -67,7 +67,7 @@ export const Audio = ( props ) => {
 							} }
 						>
 							<span>
-								{ __( 'Show Preview', 'winamp-block' ) }
+								{ __( 'Show Preview', 'retro-winamp-block' ) }
 							</span>
 						</ToolbarButton>
 					) }
