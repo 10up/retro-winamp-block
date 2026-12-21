@@ -4,6 +4,7 @@
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "minimum-stability": "dev",
+    "prefer-stable": true,
     "authors": [
         {
             "name": "10up",
@@ -13,17 +14,24 @@
         }
     ],
     "require-dev": {
-        "10up/phpcs-composer": "dev-master",
-        "phpunit/phpunit": "^9.6@stable",
-        "yoast/phpunit-polyfills": "^4.0@stable",
-        "wp-phpunit/wp-phpunit": "^7.1@stable"
+        "automattic/vipwpcs": "^3.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.4",
+        "wp-phpunit/wp-phpunit": "^7.1",
+        "yoast/phpunit-polyfills": "^4.0"
     },
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "8.2"
         }
     },
     "scripts": {
-        "phpcs": "phpcs --extensions=php --standard=WordPress retro-webamp-block.php"
+        "lint": "phpcs --standard=phpcs.xml.dist",
+        "format": "phpcbf --standard=phpcs.xml.dist"
     }
 }

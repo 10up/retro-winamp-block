@@ -66,3 +66,5 @@ Desktop.ini
 .wp-env.test.override.json
 /artifacts
 tests/.phpunit.result.cache
+tests/_output/*
+!tests/_output/.gitkeep
