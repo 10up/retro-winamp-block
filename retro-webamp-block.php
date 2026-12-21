@@ -17,6 +17,11 @@
 
 namespace RetroWinampBlock;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Get the minimum version of PHP required by this plugin.
  *
