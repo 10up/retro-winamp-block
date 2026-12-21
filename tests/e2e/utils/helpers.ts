@@ -18,7 +18,7 @@ import type { Locator, Page } from '@playwright/test';
 import { test as base, expect } from '@wordpress/e2e-test-utils-playwright';
 
 export const test = base.extend( {
-	page: async ( { page, baseURL }, use ) => {
+	page: async ( { page, baseURL }, runTest ) => {
 		const siteOrigin = new URL( baseURL as string ).origin;
 
 		await page.route(
@@ -27,7 +27,7 @@ export const test = base.extend( {
 			( route ) => route.abort( 'blockedbyclient' )
 		);
 
-		await use( page );
+		await runTest( page );
 	},
 } );
 

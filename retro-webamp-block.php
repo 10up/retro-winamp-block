@@ -106,7 +106,7 @@ add_action(
 
 add_filter(
 	'render_block',
-	function ( $block_content, $block, $instance ) {
+	function ( $block_content, $block ) {
 		if ( 'core/audio' !== $block['blockName'] ) {
 			return $block_content;
 		}
@@ -140,5 +140,5 @@ add_filter(
 		return str_replace( '<audio ', "<audio $new_attributes ", $block_content );
 	},
 	100,
-	3
+	2
 );
