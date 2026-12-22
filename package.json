@@ -38,12 +38,12 @@
     "butterchurn": "^2.6.7",
     "butterchurn-presets": "^2.4.7",
     "classnames": "^2.3.1",
-    "webamp": "^2.2.0"
+    "webamp": "^2.3.1"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@wordpress/e2e-test-utils-playwright": "3.3.0",
     "@wordpress/env": "12.2.0",
-    "@wordpress/scripts": "37.2.0"
+    "@wordpress/scripts": "37.3.0"
   }
 }
