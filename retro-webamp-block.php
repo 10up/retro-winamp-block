@@ -4,7 +4,7 @@
  * Plugin URI:        https://wordpress.org/plugins/retro-winamp-block/
  * Description:       A Winamp-styled audio block for all your retro music player needs.
  * Version:           1.3.3
- * Requires at least: 6.9
+ * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com

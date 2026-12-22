@@ -6,12 +6,7 @@ import classnames from 'classnames';
 /**
  * WordPress dependencies
  */
-import { BlockControls } from '@wordpress/block-editor';
-// since we want to support both 5.6+ & 5.9 we need to conditional import it this way
-const useInnerBlocksProps = wp.blockEditor.useInnerBlocksProps
-	? wp.blockEditor.useInnerBlocksProps
-	: wp.blockEditor.__experimentalUseInnerBlocksProps;
-
+import { BlockControls, useInnerBlocksProps } from '@wordpress/block-editor';
 import { View } from '@wordpress/primitives';
 import { __ } from '@wordpress/i18n';
 import { ToolbarButton, ToolbarGroup } from '@wordpress/components';
