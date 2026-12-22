@@ -5,11 +5,18 @@
 		"php": "8.2",
 		"wp": "latest"
 	},
-	"plugins": [
-		"retro-winamp-block"
-	],
 	"login": true,
 	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org\/plugins",
+				"slug": "retro-winamp-block"
+			},
+			"options": {
+				"activate": true
+			}
+		},
 		{
 			"step": "importWxr",
 			"file": {

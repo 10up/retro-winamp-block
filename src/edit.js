@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { concat } from 'lodash'; // eslint-disable-line import/no-extraneous-dependencies
+import { concat } from 'lodash';
 
 /**
  * WordPress dependencies
@@ -33,11 +33,11 @@ import Audio from './audio';
 
 const ALLOWED_MEDIA_TYPES = [ 'audio' ];
 const PLACEHOLDER_TEXT = Platform.isNative
-	? __( 'ADD MEDIA', 'winamp-block' )
+	? __( 'ADD MEDIA', 'retro-winamp-block' )
 	: __(
-		'To view the Winamp player, drag audio files, upload new ones, or select files from your library.',
-		'winamp-block',
-	);
+			'To view the Winamp player, drag audio files, upload new ones, or select files from your library.',
+			'retro-winamp-block'
+		);
 
 /**
  * The edit function describes the structure of your block in the context of the
@@ -67,7 +67,7 @@ function Edit( props ) {
 		( select ) => {
 			return select( blockEditorStore ).getBlock( clientId )?.innerBlocks;
 		},
-		[ clientId ],
+		[ clientId ]
 	);
 
 	const defaultSkins = [
@@ -86,7 +86,7 @@ function Edit( props ) {
 				attributes: block.attributes,
 				fromSavedContent: Boolean( block.originalContent ),
 			} ) ),
-		[ innerBlockAudio ],
+		[ innerBlockAudio ]
 	);
 
 	const hasAudio = !! audio.length;
@@ -94,7 +94,7 @@ function Edit( props ) {
 		hasAudio && audio.some( ( audioItem ) => !! audioItem.id );
 	const audioUploading = audio.some(
 		( audioItem ) =>
-			! audioItem.id && audioItem.url?.indexOf( 'blob:' ) === 0,
+			! audioItem.id && audioItem.url?.indexOf( 'blob:' ) === 0
 	);
 
 	function onSelectAudio( selectedAudio ) {
@@ -104,14 +104,14 @@ function Edit( props ) {
 
 		const audioArray = newFileUploads
 			? Array.from( selectedAudio ).map( ( file ) => {
-				if ( ! file.url ) {
-					return {
-						url: createBlobURL( file ),
-					};
-				}
+					if ( ! file.url ) {
+						return {
+							url: createBlobURL( file ),
+						};
+					}
 
-				return file;
-			} )
+					return file;
+				} )
 			: selectedAudio;
 
 		const processedAudio = audioArray
@@ -131,25 +131,26 @@ function Edit( props ) {
 		// once the new audio blocks are merged in with existing.
 		const newOrderMap = processedAudio.reduce(
 			( result, media, index ) => (
-				( result[ media.id ] = index ), result
-			),
-			{},
+				( result[ media.id ] = index ),
+				result
+			 ),
+			{}
 		);
 
 		const existingAudioBlocks = ! newFileUploads
 			? innerBlockAudio.filter( ( block ) =>
-				processedAudio.find(
-					( img ) => img.id === block.attributes.id,
-				),
-			)
+					processedAudio.find(
+						( img ) => img.id === block.attributes.id
+					)
+				)
 			: innerBlockAudio;
 
 		const newAudioList = processedAudio.filter(
 			( media ) =>
 				! existingAudioBlocks.find(
 					( existingAudio ) =>
-						media.id === existingAudio.attributes.id,
-				),
+						media.id === existingAudio.attributes.id
+				)
 		);
 
 		const newBlocks = newAudioList.map( ( audioTrack ) => {
@@ -164,8 +165,8 @@ function Edit( props ) {
 			concat( existingAudioBlocks, newBlocks ).sort(
 				( a, b ) =>
 					newOrderMap[ a.attributes.id ] -
-					newOrderMap[ b.attributes.id ],
-			),
+					newOrderMap[ b.attributes.id ]
+			)
 		);
 	}
 
@@ -184,7 +185,7 @@ function Edit( props ) {
 				( hasAudio && ! isSelected ) || audioUploading
 			}
 			labels={ {
-				title: ! hasAudio && __( 'Add Audio', 'winamp-block' ),
+				title: ! hasAudio && __( 'Add Audio', 'retro-winamp-block' ),
 				instructions: ! hasAudio && PLACEHOLDER_TEXT,
 			} }
 			accept="audio/*"
@@ -203,7 +204,7 @@ function Edit( props ) {
 	const skinPreviewUrl = ( skin ) => {
 		if ( skin ) {
 			const match = skin.match(
-				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/,
+				/(?:https?:)?(?:\/\/)?skins\.webamp\.org\/skin\/(\w+)\/(?:.*)?/
 			);
 
 			if ( match && match.length === 2 ) {
@@ -215,13 +216,15 @@ function Edit( props ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Winamp Player Skin', 'winamp-block' ) }>
+				<PanelBody
+					title={ __( 'Winamp Player Skin', 'retro-winamp-block' ) }
+				>
 					{ useCustomUrl ? (
 						<TextControl
-							label={ __( 'Skin URL', 'winamp-block' ) }
+							label={ __( 'Skin URL', 'retro-winamp-block' ) }
 							help={ __(
 								'The URL of the player skin to use. Find skins at https://skins.webamp.org/.',
-								'winamp-block',
+								'retro-winamp-block'
 							) }
 							value={ currentSkin }
 							onChange={ ( skin ) =>
@@ -262,14 +265,16 @@ function Edit( props ) {
 						</div>
 					) }
 					<ToggleControl
-						label={ __( 'Use Custom Skin?', 'winamp-block' ) }
+						label={ __( 'Use Custom Skin?', 'retro-winamp-block' ) }
 						checked={ useCustomUrl }
 						onChange={ () => setUseCustomUrl( ! useCustomUrl ) }
 					/>
 					<ToggleControl
-						label={ __( 'Show Preview?', 'winamp-block' ) }
+						label={ __( 'Show Preview?', 'retro-winamp-block' ) }
 						checked={ preview }
-						onChange={ () => setAttributes( { preview: ! preview } ) }
+						onChange={ () =>
+							setAttributes( { preview: ! preview } )
+						}
 					/>
 				</PanelBody>
 			</InspectorControls>

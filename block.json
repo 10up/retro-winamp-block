@@ -8,7 +8,7 @@
 	"description": "A Winamp-styled audio block for all your retro music player needs.",
 	"keywords": [ "winamp", "webamp", "mp3", "music", "audio", "player", "playlist", "equalizer", "block" ],
 	"version": "1.0.0",
-	"textdomain": "winamp-block",
+	"textdomain": "retro-winamp-block",
 	"attributes": {
 		"audio": {
 			"type": "array",

@@ -10,12 +10,17 @@
  * Author URI:        https://10up.com
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       winamp-block
+ * Text Domain:       retro-winamp-block
  *
  * @package           tenup\Winamp_Block
  */
 
 namespace RetroWinampBlock;
+
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Get the minimum version of PHP required by this plugin.
@@ -43,7 +48,7 @@ function site_meets_php_requirements() {
 if ( ! site_meets_php_requirements() ) {
 	add_action(
 		'admin_notices',
-		function() {
+		function () {
 			?>
 			<div class="notice notice-error">
 				<p>
@@ -77,7 +82,7 @@ add_action(
 		register_block_type(
 			__DIR__,
 			array(
-				'render_callback' => function( $attributes = array(), $content = '' ) {
+				'render_callback' => function ( $attributes = array(), $content = '' ) {
 					// Replace src with data-src to avoid loading the file.
 					return str_replace( 'src="', 'data-src="', $content );
 				},
@@ -106,7 +111,7 @@ add_action(
 
 add_filter(
 	'render_block',
-	function ( $block_content, $block, $instance ) {
+	function ( $block_content, $block ) {
 		if ( 'core/audio' !== $block['blockName'] ) {
 			return $block_content;
 		}
@@ -140,5 +145,5 @@ add_filter(
 		return str_replace( '<audio ', "<audio $new_attributes ", $block_content );
 	},
 	100,
-	3
+	2
 );

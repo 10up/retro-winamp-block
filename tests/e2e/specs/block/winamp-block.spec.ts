@@ -76,17 +76,19 @@ test.describe( 'Winamp block', () => {
 		const postId = await editor.publishPost();
 
 		// Reload so the block is parsed from the saved markup.
-		await admin.visitAdminPage( 'post.php', `post=${ postId }&action=edit` );
+		await admin.visitAdminPage(
+			'post.php',
+			`post=${ postId }&action=edit`
+		);
 		await block.click();
 
 		await page
 			.getByRole( 'toolbar', { name: 'Block tools' } )
 			.getByRole( 'button', { name: 'Manage Media' } )
 			.click();
-		await expect( block.locator( '.wp-block-audio audio' ) ).toHaveAttribute(
-			'src',
-			/example/
-		);
+		await expect(
+			block.locator( '.wp-block-audio audio' )
+		).toHaveAttribute( 'src', /example/ );
 
 		await page
 			.getByRole( 'toolbar', { name: 'Block tools' } )
