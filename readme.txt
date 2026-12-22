@@ -1,7 +1,6 @@
 === Retro Winamp Block ===
 Contributors:      10up, dinhtungdu, fabiankaegy, dkotter, melchoyce, jeffpaul
 Tags:              winamp, mp3, music, player, equalizer
-Requires at least: 7.0
 Tested up to:      7.2
 Stable tag:        1.3.3
 License:           GPLv2 or later
